@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Mostafa Farg</title>
+
+    <meta name="description" content="Mostafa Khaled Farg - Web Developer .NET. Portfolio of ASP.NET Core MVC, Web API and SQL Server projects." />
+    <meta name="theme-color" content="#7b68b8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%237b68b8%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22>M</text></svg>" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav container">
+            <a class="brand" href="/">My Portfolio<span></span></a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#about">About</a></li>
+                <li><a href="/#skills">Skills</a></li>
+                <li><a href="/#projects">Projects</a></li>
+                <li><a href="/#contact">Contact</a></li>
+                <li><a class="nav-cv" href="#" data-open-cv>CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div class="cv-modal" id="cvModal" hidden>
+        <div class="cv-dialog" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+            <div class="cv-bar">
+                <strong>Mostafa Farg CV</strong>
+                <div class="cv-actions">
+                    <a class="btn btn-primary btn-sm" href="~/files/Mostafa_Farg_CV.pdf" download>Download</a>
+                    <button type="button" class="btn btn-outline btn-sm" id="cvShare">Share</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cvClose">Close</button>
+                </div>
+            </div>
+            <iframe id="cvFrame" title="CV"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById('navToggle');
+        const links = document.getElementById('navLinks');
+        toggle.addEventListener('click', () => links.classList.toggle('open'));
+        links.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => links.classList.remove('open')));
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.skill-card, .project-card, .contact-card').forEach(el => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+        const sections = document.querySelectorAll('section[id]');
+        const navAnchors = document.querySelectorAll('.nav-links a');
+        const spy = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '/#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => spy.observe(s));
+
+        const cvModal = document.getElementById('cvModal');
+        const cvFrame = document.getElementById('cvFrame');
+        const cvUrl = '@Url.Content("~/files/Mostafa_Farg_CV.pdf")';
+
+        function openCv(e) {
+            e.preventDefault();
+            cvFrame.src = cvUrl;
+            cvModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            document.getElementById('navLinks').classList.remove('open');
+        }
+        function closeCv() {
+            cvModal.hidden = true;
+            cvFrame.src = '';
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-open-cv]').forEach(el => el.addEventListener('click', openCv));
+        document.getElementById('cvClose').addEventListener('click', closeCv);
+        cvModal.addEventListener('click', e => { if (e.target === cvModal) closeCv(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !cvModal.hidden) closeCv(); });
+
+        const shareBtn = document.getElementById('cvShare');
+
+        shareBtn.addEventListener('click', async () => {
+            const fullUrl = new URL(cvUrl, window.location.origin).href;
+
+            // Mobile (and some desktop browsers): native share sheet
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Mostafa Farg CV',
+                        text: 'Take a look at my CV',
+                        url: fullUrl
+                    });
+                } catch (err) { /* user closed the share sheet */ }
+                return;
+            }
+
+            // Fallback: copy the link
+            try {
+                await navigator.clipboard.writeText(fullUrl);
+                shareBtn.textContent = 'Link copied ✓';
+            } catch {
+                window.prompt('Copy this link:', fullUrl);
+            }
+            setTimeout(() => shareBtn.textContent = 'Share', 2000);
+        });
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,185 @@
+﻿@model List<MyPortfolio.Models.Project>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero" id="about">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <p class="eyebrow">Hello, I'm</p>
+            <h1>Mostafa Khaled Farg</h1>
+            <h2>Web Developer <span class="accent">.NET</span></h2>
+            <p class="lead">
+                Junior .NET developer with hands-on experience building full-stack web
+                applications using C#, ASP.NET Core MVC, Web API, Entity Framework Core,
+                and SQL Server. I've delivered three projects, including a complete
+                e-commerce platform built independently, and I focus on writing clean,
+                maintainable, and scalable code.
+            </p>
+            <p class="location">Egypt &middot; Open to Relocation</p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects">View My Projects</a>
+                <a class="btn btn-ghost" href="#contact">Contact Me</a>
+                <button type="button" class="btn btn-outline" data-open-cv>View CV</button>
+            </div>
+        </div>
+
+        <div class="hero-photo">
+            <img src="~/images/profile.jpg" alt="Mostafa Khaled Farg" />
+        </div>
+    </div>
+</section>
+
+<section class="section" id="skills">
+    <div class="container">
+        <p class="eyebrow">What I work with</p>
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h3>Backend</h3>
+                <div class="chips">
+                    <span>C#</span>
+                    <span>.NET</span>
+                    <span>ASP.NET Core MVC</span>
+                    <span>ASP.NET Core Web API</span>
+                    <span>ASP.NET Core Identity</span>
+                    <span>RESTful APIs</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Database</h3>
+                <div class="chips">
+                    <span>SQL Server</span>
+                    <span>Entity Framework Core</span>
+                    <span>LINQ</span>
+                    <span>Stored Procedures</span>
+                    <span>Database Design</span>
+                    <span>ERD</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Frontend</h3>
+                <div class="chips">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>Bootstrap</span>
+                    <span>Razor Views</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Tools &amp; Concepts</h3>
+                <div class="chips">
+                    <span>Visual Studio</span>
+                    <span>VS Code</span>
+                    <span>SSMS</span>
+                    <span>Postman</span>
+                    <span>OOP</span>
+                    <span>Data Structures &amp; Algorithms</span>
+                    <span>Design Patterns</span>
+                    <span>SDLC</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="projects">
+    <div class="container">
+        <p class="eyebrow">What I've built</p>
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-grid">
+            @foreach (var project in Model)
+            {
+                <article class="project-card">
+                    @if (!string.IsNullOrEmpty(project.ImageUrl))
+                    {
+                        <img class="project-img" src="@project.ImageUrl" alt="@project.Title" />
+                    }
+
+                    <div class="project-body">
+                        <h3>@project.Title</h3>
+                        <p>@project.Description</p>
+
+                        <div class="chips">
+                            @foreach (var tech in project.Technologies)
+                            {
+                                <span>@tech</span>
+                            }
+                        </div>
+
+                        <div class="project-links">
+                            @if (!string.IsNullOrEmpty(project.LiveUrl))
+                            {
+                                <a class="btn btn-primary btn-sm" href="@project.LiveUrl" target="_blank" rel="noopener">Live Demo</a>
+                            }
+                            @if (!string.IsNullOrEmpty(project.GitHubUrl))
+                            {
+                                <a class="btn btn-ghost btn-sm" href="@project.GitHubUrl" target="_blank" rel="noopener">GitHub</a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <div class="container">
+        <p class="eyebrow">Let's talk</p>
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-intro">
+            I'm open to junior .NET opportunities and happy to relocate.
+            Feel free to reach out through any of these channels.
+        </p>
+
+        <div class="contact-grid">
+            <a class="contact-card" href="https://wa.me/201110577873" target="_blank" rel="noopener">
+                <span class="contact-icon">💬</span>
+                <div>
+                    <h3>WhatsApp</h3>
+                    <p>Send me a message</p>
+                </div>
+            </a>
+
+            <a class="contact-card" href="https://linkedin.com/in/mostafa-farg-7a737a379" target="_blank" rel="noopener">
+                <span class="contact-icon">💼</span>
+                <div>
+                    <h3>LinkedIn</h3>
+                    <p>Let's connect</p>
+                </div>
+            </a>
+
+            <a class="contact-card" href="mailto:mostafakhfarg@gmail.com">
+                <span class="contact-icon">✉️</span>
+                <div>
+                    <h3>Email</h3>
+                    <p>mostafakhfarg@gmail.com</p>
+                </div>
+            </a>
+
+            @* GitHub card: uncomment and add your link when your account is ready
+            <a class="contact-card" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">
+                <span class="contact-icon">🐙</span>
+                <div>
+                    <h3>GitHub</h3>
+                    <p>See my code</p>
+                </div>
+            </a>
+            *@
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; @DateTime.Now.Year Mostafa Khaled Farg. Built with ASP.NET Core MVC.</p>
+    </div>
+</footer>
