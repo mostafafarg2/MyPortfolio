@@ -33,6 +33,14 @@ namespace MyPortfolio.Controllers
                     Technologies = new List<string> { "HTML5", "CSS3", "JavaScript", "Bootstrap" },
                     LiveUrl = null,
                     GitHubUrl = null
+                },
+                new Project
+                {
+                    Title = "Personal Portfolio",
+                    Description = "This website: a responsive personal portfolio built with ASP.NET Core MVC. Projects are rendered from a Model and Controller, with a CV viewer modal (download and share), a contact section.",
+                    Technologies = new List<string> { "ASP.NET Core MVC", "Razor", "HTML5", "CSS3", "JavaScript" },
+                    LiveUrl = "https://mostafafarg.runasp.net",
+                    GitHubUrl = "https://github.com/mostafafarg2/MyPortfolio"
                 }
             };
 
